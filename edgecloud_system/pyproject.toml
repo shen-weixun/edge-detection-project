@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edgecloud-offloading-lab"
+version = "0.1.0"
+description = "Reproducible edge-cloud computation offloading experiments"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.24",
+  "simpy>=4.1",
+]
+
+[project.optional-dependencies]
+training = ["torch>=2.2"]
+plots = ["matplotlib>=3.8"]
+face = ["insightface>=2.1", "onnxruntime>=1.18", "scikit-learn>=1.4", "opencv-python>=4.8", "qdrant-client>=1.12"]
+app = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "qdrant-client>=1.12", "zeroconf>=0.132"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+edgecloud = "edgecloud.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+

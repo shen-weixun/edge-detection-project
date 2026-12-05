@@ -1,0 +1,13 @@
+numpy>=1.24
+simpy>=4.1
+torch>=2.2
+matplotlib>=3.8
+insightface>=2.1
+onnxruntime>=1.18
+scikit-learn>=1.4
+opencv-python>=4.8
+qdrant-client>=1.12
+fastapi>=0.115
+uvicorn[standard]>=0.30
+zeroconf>=0.132
+

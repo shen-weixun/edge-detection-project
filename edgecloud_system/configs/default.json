@@ -1,0 +1,181 @@
+{
+  "simulation": {
+    "seed": 20261128,
+    "deadline_penalty": 8.0,
+    "failure_penalty": 20.0,
+    "decision_time_ms": {
+      "local": 0.01,
+      "edge": 0.01,
+      "cloud": 0.01,
+      "rule": 0.05,
+      "state": 0.10,
+      "dqn": 0.25,
+      "ddqn": 0.25,
+      "api": 180.0,
+      "greedy_oracle": 0.0,
+      "offline_oracle": 0.0
+    }
+  },
+  "face_models": {
+    "local": {
+      "profile": "small",
+      "deployment_model": "MFN_S8_V1",
+      "calibration_model": "buffalo_sc",
+      "precision": "INT8",
+      "weight_mb": 1.2,
+      "runtime": "ESP-DL",
+      "role": "極致輕量",
+      "input_size": "112x112"
+    },
+    "edge": {
+      "profile": "medium",
+      "deployment_model": "MobileFaceNet",
+      "calibration_model": "buffalo_s",
+      "precision": "FP32",
+      "weight_mb": 4.7,
+      "runtime": "NCNN",
+      "role": "輕量"
+    },
+    "cloud": {
+      "profile": "cloud_light",
+      "deployment_model": "GhostNet ×1.3",
+      "calibration_model": "buffalo_l (proxy)",
+      "precision": "FP32",
+      "weight_mb": 20.0,
+      "runtime": "NCNN / ONNX",
+      "role": "中輕量"
+    },
+    "registration_pose_count": 5,
+    "camera_input_bytes": 120000,
+    "embedding_output_bytes": 2048,
+    "registry_mode": "cloud_with_local_edge_cache"
+  },
+  "hardware_budget": {
+    "local_ntd": 350,
+    "edge_ntd": 550,
+    "cloud_ntd": 900,
+    "peripherals_ntd": 200,
+    "total_ntd": 2000,
+    "is_purchase_ceiling": true
+  },
+  "nodes": {
+    "local": {
+      "hardware": "ESP32-S3-CAM N16R8",
+      "cpu_cores": 2,
+      "clock_ghz": 0.24,
+      "memory_mb": 8,
+      "sram_kb": 512,
+      "storage": "16 MB Flash",
+      "os": "FreeRTOS",
+      "budget_ntd": 350,
+      "capacity_cycles_per_s": 400000000.0,
+      "max_parallel": 1,
+      "base_background_load": 0.20,
+      "bandwidth_mbps": 0.0,
+      "rtt_ms": 0.0,
+      "distance_km": 0.0,
+      "packet_loss_rate": 0.0,
+      "memory_util": 0.30
+    },
+    "edge": {
+      "hardware": "二手 Orange Pi Zero 2",
+      "cpu_cores": 4,
+      "clock_ghz": 1.5,
+      "memory_mb": 1024,
+      "storage": "16 GB microSD",
+      "os": "Armbian Linux",
+      "budget_ntd": 550,
+      "capacity_cycles_per_s": 3000000000.0,
+      "max_parallel": 2,
+      "base_background_load": 0.20,
+      "bandwidth_mbps": 30.0,
+      "rtt_ms": 5.0,
+      "distance_km": 1.0,
+      "packet_loss_rate": 0.0,
+      "memory_util": 0.30
+    },
+    "cloud": {
+      "hardware": "二手 HP t630 Thin Client",
+      "cpu_cores": 4,
+      "clock_ghz": 2.0,
+      "turbo_clock_ghz": 2.2,
+      "memory_mb": 4096,
+      "storage": "32 GB Flash",
+      "os": "Debian Linux",
+      "budget_ntd": 900,
+      "capacity_cycles_per_s": 4000000000.0,
+      "max_parallel": 3,
+      "base_background_load": 0.20,
+      "bandwidth_mbps": 20.0,
+      "rtt_ms": 30.0,
+      "distance_km": 100.0,
+      "packet_loss_rate": 0.001,
+      "memory_util": 0.20
+    }
+  },
+  "rule": {
+    "local_cpu_max": 0.65,
+    "edge_cpu_max": 0.75,
+    "cloud_cpu_max": 0.85,
+    "edge_queue_max": 3,
+    "cloud_queue_max": 8,
+    "edge_bandwidth_min_mbps": 8.0,
+    "cloud_bandwidth_min_mbps": 5.0,
+    "edge_rtt_max_ms": 80.0,
+    "cloud_rtt_max_ms": 250.0,
+    "fallback_order": ["edge", "local", "cloud"]
+  },
+  "training": {
+    "episodes": 200,
+    "tasks_per_episode": 64,
+    "replay_capacity": 20000,
+    "batch_size": 64,
+    "warmup_steps": 500,
+    "gamma": 0.98,
+    "learning_rate": 0.0005,
+    "target_update_interval": 250,
+    "train_interval": 1,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_steps": 7000,
+    "hidden_sizes": [128, 128],
+    "seed": 20261128
+  },
+  "api": {
+    "backend": "openai_compatible",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model": "google/gemma-4-26b-a4b-it:free",
+    "api_key_env": "EDGE_CLOUD_LLM_API_KEY",
+    "timeout_s": 8.0,
+    "simulated_latency_ms": 180.0,
+    "max_tokens": 80
+  },
+  "opensource": {
+    "futurellm_mec": {
+      "enabled": true,
+      "repo_path": "references/opensource/futurellm-mec",
+      "backend": "openai_compatible",
+      "base_url": "https://openrouter.ai/api/v1",
+      "model": "google/gemma-4-26b-a4b-it:free",
+      "api_key_env": "EDGE_CLOUD_LLM_API_KEY",
+      "timeout_s": 8.0,
+      "simulated_latency_ms": 180.0,
+      "max_tokens": 80,
+      "reasoning_steps": false,
+      "min_decision_time_ms": 0.0,
+      "fallback_on_slow": true,
+      "fallback_deadline_buffer_ms": 50.0
+    },
+    "smart_edgeoffload": {
+      "enabled": true,
+      "repo_path": "references/opensource/smart-edgeoffload",
+      "alpha": 0.75,
+      "beta": 0.0,
+      "gamma": 0.25,
+      "offload_margin": 0.08,
+      "uncertainty_weight": 0.35,
+      "min_decision_time_ms": 0.0
+    }
+  }
+}
+

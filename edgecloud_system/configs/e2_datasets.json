@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "data_root": "artifacts/face_data",
+  "primary_dataset": "oodface",
+  "protocol": {
+    "verification": "1:1",
+    "positive_label": "genuine",
+    "negative_label": "impostor",
+    "identity_disjoint_split": true,
+    "threshold_policy": "calibrate_on_calibration_split_then_freeze_on_test",
+    "raw_images_written_to_results": false
+  },
+  "datasets": [
+    {
+      "id": "lfw",
+      "name_zh": "LFW：正常環境基準",
+      "role": "baseline",
+      "scenario": "正常光線與一般姿態",
+      "loader": "sklearn_lfw_people",
+      "relative_root": "lfw_home",
+      "expected_extensions": [".jpg", ".jpeg", ".png"],
+      "source_url": "https://vis-www.cs.umass.edu/lfw/",
+      "paper_url": "https://cs.umass.edu/~elm/papers/lfw.pdf",
+      "license_note": "依 LFW 官方使用條款與原始資料來源規範使用。",
+      "required_for_full_e2": true
+    },
+    {
+      "id": "oodface",
+      "name_zh": "OODFace：統一影像退化基準",
+      "role": "primary",
+      "scenario": "多種未知環境與影像品質退化",
+      "loader": "directory_pairs",
+      "relative_root": "oodface_v2",
+      "expected_extensions": [".jpg", ".jpeg", ".png", ".bmp"],
+      "expected_subsets": ["LFW-C", "LFW-V", "CFP-FP-C", "CFP-FP-V", "YTF-C", "YTF-V"],
+      "required_subsets": ["LFW-C"],
+      "source_url": "https://github.com/kkkcx/OODFace",
+      "paper_url": "https://arxiv.org/abs/2412.02479",
+      "license_note": "下載、再散布與衍生資料使用前，須依 OODFace 與其依賴資料集條款確認。",
+      "required_for_full_e2": true
+    },
+    {
+      "id": "cplfw",
+      "name_zh": "CPLFW：跨姿態驗證",
+      "role": "supplement",
+      "scenario": "左右轉頭與跨姿態",
+      "loader": "explicit_pairs_csv",
+      "relative_root": "cplfw_hf",
+      "pair_file": "pairs.csv",
+      "expected_extensions": [".jpg", ".jpeg", ".png"],
+      "source_url": "https://github.com/biometric-community/CPLFW",
+      "paper_url": "http://www.whdeng.cn/CPLFW/index.html",
+      "license_note": "CPLFW 封裝頁不取代原始資料集條款；使用前確認原始來源規範。",
+      "required_for_full_e2": true
+    },
+    {
+      "id": "rmfrd",
+      "name_zh": "RMFRD：口罩遮擋",
+      "role": "supplement",
+      "scenario": "真實口罩遮擋",
+      "loader": "directory_pairs",
+      "relative_root": "rmfrd",
+      "expected_extensions": [".jpg", ".jpeg", ".png", ".bmp"],
+      "source_url": "https://github.com/X-zhangyang/Real-World-Masked-Face-Dataset",
+      "paper_url": "https://arxiv.org/abs/2003.09093",
+      "license_note": "RMFRD 為研究資料集；使用與再散布前確認論文及資料集條款。",
+      "required_for_full_e2": true
+    },
+    {
+      "id": "extended_yale_b",
+      "name_zh": "Extended Yale B：受控低光源",
+      "role": "optional",
+      "scenario": "受控光照變化",
+      "loader": "directory_pairs",
+      "relative_root": "extended_yale_b",
+      "expected_extensions": [".pgm", ".jpg", ".jpeg", ".png"],
+      "source_url": "https://vision.ucsd.edu/datasets/extended-yale-face-database-b-b",
+      "paper_url": "https://vision.ucsd.edu/sites/default/files/face_reco_illumination.pdf",
+      "license_note": "受控實驗室光源資料，不直接等同於手機夜間攝影。",
+      "required_for_full_e2": false
+    },
+    {
+      "id": "xqlfw",
+      "name_zh": "XQLFW：低解析度與影像品質下降",
+      "role": "optional",
+      "scenario": "低解析度與細節減少",
+      "loader": "directory_pairs",
+      "relative_root": "xqlfw",
+      "expected_extensions": [".jpg", ".jpeg", ".png"],
+      "source_url": "https://martlgap.github.io/xqlfw/",
+      "paper_url": "https://arxiv.org/abs/2008.11862",
+      "license_note": "依 XQLFW 與其基礎資料集的使用條款使用。",
+      "required_for_full_e2": false
+    }
+  ]
+}

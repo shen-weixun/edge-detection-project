@@ -1,0 +1,38 @@
+services:
+  edge:
+    build:
+      context: ..
+      dockerfile: node_server/Dockerfile
+    environment:
+      EDGE_CLOUD_NODE_PROFILE: /app/profiles/edge.json
+      EDGE_CLOUD_NODE_DATA: /data
+      EDGE_CLOUD_MDNS_ENABLED: ${EDGE_CLOUD_MDNS_ENABLED:-false}
+      EDGE_CLOUD_ADVERTISE_IP: ${EDGE_CLOUD_ADVERTISE_IP:-}
+      EDGE_CLOUD_ADVERTISE_PORT: ${EDGE_CLOUD_EDGE_ADVERTISE_PORT:-8001}
+    volumes:
+      - ./profiles:/app/profiles:ro
+      - ./data/edge:/data
+    ports:
+      - "8001:8000"
+    restart: unless-stopped
+    cpus: "1.0"
+    mem_limit: 2g
+
+  cloud:
+    build:
+      context: ..
+      dockerfile: node_server/Dockerfile
+    environment:
+      EDGE_CLOUD_NODE_PROFILE: /app/profiles/cloud.json
+      EDGE_CLOUD_NODE_DATA: /data
+      EDGE_CLOUD_MDNS_ENABLED: ${EDGE_CLOUD_MDNS_ENABLED:-false}
+      EDGE_CLOUD_ADVERTISE_IP: ${EDGE_CLOUD_ADVERTISE_IP:-}
+      EDGE_CLOUD_ADVERTISE_PORT: ${EDGE_CLOUD_CLOUD_ADVERTISE_PORT:-8002}
+    volumes:
+      - ./profiles:/app/profiles:ro
+      - ./data/cloud:/data
+    ports:
+      - "8002:8000"
+    restart: unless-stopped
+    cpus: "2.0"
+    mem_limit: 4g
