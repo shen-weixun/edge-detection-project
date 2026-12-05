@@ -1,0 +1,87 @@
+{
+  "title": "最新可直接使用的報告圖表",
+  "count": 13,
+  "main_simulation_run": "e1_e5_heterogeneous",
+  "face_quality_run": "e2_face_quality_final + e2_face_quality_pixelate_v3",
+  "note": "只整理複製圖表，不刪除任何歷史結果。E1/E3/E4/E5 使用完整正式批次；E2 使用真實 InsightFace 品質驗證圖。pixelate 使用 INTER_LINEAR 重建以保留中高嚴重度的可評估配對。",
+  "figures": [
+    {
+      "file": "01_E1_正常登入效能.png",
+      "purpose": "比較正常單人登入下八種策略的平均效能與 Deadline 違約率。",
+      "source_run": "e1_e5_heterogeneous",
+      "source_file": "experiments_v2\\results\\e1_e5_heterogeneous\\plots\\01_E1_正常登入效能.png"
+    },
+    {
+      "file": "02_E1_延遲組成.png",
+      "purpose": "拆解決策、傳輸、排隊與模型運算所造成的延遲。",
+      "source_run": "e1_e5_heterogeneous",
+      "source_file": "experiments_v2\\results\\e1_e5_heterogeneous\\plots\\02_E1_延遲組成.png"
+    },
+    {
+      "file": "03_E2_模型成本與影像可用率.png",
+      "purpose": "使用 LFW、OODFace LFW-C、CPLFW 的真實 InsightFace 平均推論時間與 embedding 成功率。",
+      "source_run": "e2_face_quality_final",
+      "source_file": "experiments_v2\\results\\e2_face_quality_final\\plots\\E2_模型成本與影像可用率.png"
+    },
+    {
+      "file": "04_E2_OODFace各情境拒絕率.png",
+      "purpose": "比較光線、雜訊、壓縮、模糊、像素化與遮擋下的 FRR；新版 pixelate_s2～s5 已補上有效配對。",
+      "source_run": "e2_face_quality_pixelate_v3",
+      "source_file": "experiments_v2\\results\\e2_face_quality_pixelate_v3\\plots\\E2_OODFace各情境拒絕率.png"
+    },
+    {
+      "file": "05_E3_S01至S04_動態網路八策略.png",
+      "purpose": "觀察頻寬下降、突然壅塞、週期頻寬與 RTT 波動時八種策略的反應。",
+      "source_run": "e1_e5_heterogeneous",
+      "source_file": "experiments_v2\\results\\e1_e5_heterogeneous\\plots\\04_E3_S01至S04_動態網路八策略.png"
+    },
+    {
+      "file": "E3_端點選擇分布.png",
+      "purpose": "以 100% stacked bar 呈現各策略在 S01–S04 的 Local／Edge／Cloud 選擇比例。",
+      "source_run": "e1_e5_heterogeneous",
+      "source_file": "experiments_v2\\results\\e1_e5_heterogeneous\\plots\\08_E3_端點選擇分布.png"
+    },
+    {
+      "file": "06_E4_負載擴展與飽和熱圖.png",
+      "purpose": "比較請求率增加時各策略的平均延遲與系統飽和趨勢。",
+      "source_run": "e1_e5_heterogeneous",
+      "source_file": "experiments_v2\\results\\e1_e5_heterogeneous\\plots\\05_E4_負載擴展與飽和熱圖.png"
+    },
+    {
+      "file": "E4_排隊時間與負載.png",
+      "purpose": "呈現各策略的平均與 P95 Queue time 如何隨請求率增加。",
+      "source_run": "e1_e5_heterogeneous",
+      "source_file": "experiments_v2\\results\\e1_e5_heterogeneous\\plots\\09_E4_排隊時間與負載.png"
+    },
+    {
+      "file": "07_E5_複合異常與恢復熱圖.png",
+      "purpose": "比較 Edge 忙碌、Cloud 頻寬下降、Cloud 中斷與註冊同步恢復情境。",
+      "source_run": "e1_e5_heterogeneous",
+      "source_file": "experiments_v2\\results\\e1_e5_heterogeneous\\plots\\06_E5_複合異常與恢復熱圖.png"
+    },
+    {
+      "file": "E5_Availability時間序列.png",
+      "purpose": "呈現故障期間與恢復後各策略的 Availability 時間序列。",
+      "source_run": "e1_e5_heterogeneous",
+      "source_file": "experiments_v2\\results\\e1_e5_heterogeneous\\plots\\10_E5_Availability時間序列.png"
+    },
+    {
+      "file": "E5_Recovery時間.png",
+      "purpose": "以連續 30 秒穩定窗口計算各策略的 Recovery time。",
+      "source_run": "e1_e5_heterogeneous",
+      "source_file": "experiments_v2\\results\\e1_e5_heterogeneous\\plots\\11_E5_Recovery時間.png"
+    },
+    {
+      "file": "08_決策成本與登入效能取捨.png",
+      "purpose": "呈現策略自身決策時間與端到端登入延遲的取捨。",
+      "source_run": "e1_e5_heterogeneous",
+      "source_file": "experiments_v2\\results\\e1_e5_heterogeneous\\plots\\07_決策成本與登入效能取捨.png"
+    },
+    {
+      "file": "09_DQN_DDQN_訓練獎勵.png",
+      "purpose": "確認 DQN 與 DDQN 在 200 個 episode 的平均 reward 變化；reward 越接近 0 越好。",
+      "source_run": "e1_e5_heterogeneous/checkpoints",
+      "source_file": "experiments_v2\\results\\e1_e5_heterogeneous\\checkpoints\\training_history.json"
+    }
+  ]
+}

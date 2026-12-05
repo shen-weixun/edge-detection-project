@@ -1,0 +1,14 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+android
+artifacts
+data
+results
+experiments
+notebooks
+*.ipynb
+*.log
+node_modules

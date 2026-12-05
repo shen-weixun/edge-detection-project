@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+numpy>=1.24
+opencv-python-headless>=4.8
+insightface>=2.1
+onnxruntime>=1.18
+qdrant-client>=1.12
+zeroconf>=0.132
+psutil>=5.9

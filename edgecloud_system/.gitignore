@@ -1,0 +1,32 @@
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Local credentials and environment overrides
+.env
+*.local
+
+# Face data and node template databases must stay local
+artifacts/face_data/*
+!artifacts/face_data/README.txt
+node_server/data/*
+!node_server/data/**/
+!node_server/data/**/.gitkeep
+*.sqlite
+*.sqlite3
+
+# Reproducible experiment outputs are generated locally.
+# Keep only the curated plots and frozen checkpoints shipped with this package.
+experiments_v2/results/*
+!experiments_v2/results/plots_latest_ready/
+!experiments_v2/results/plots_latest_ready/**
+!experiments_v2/results/e1_e5_heterogeneous/
+!experiments_v2/results/e1_e5_heterogeneous/checkpoints/
+!experiments_v2/results/e1_e5_heterogeneous/checkpoints/**
