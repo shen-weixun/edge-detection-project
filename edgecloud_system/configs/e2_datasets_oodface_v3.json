@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "data_root": "artifacts/face_data",
+  "primary_dataset": "oodface",
+  "protocol": {
+    "verification": "1:1",
+    "positive_label": "genuine",
+    "negative_label": "impostor",
+    "identity_disjoint_split": true,
+    "threshold_policy": "calibrate_on_calibration_split_then_freeze_on_test",
+    "raw_images_written_to_results": false
+  },
+  "datasets": [
+    {
+      "id": "oodface",
+      "name_zh": "OODFace：統一影像退化基準（INTER_LINEAR pixelate v3）",
+      "role": "primary",
+      "scenario": "多種未知環境與影像品質退化",
+      "loader": "directory_pairs",
+      "relative_root": "oodface_v3",
+      "expected_extensions": [".jpg", ".jpeg", ".png", ".bmp"],
+      "expected_subsets": ["LFW-C", "LFW-V", "CFP-FP-C", "CFP-FP-V", "YTF-C", "YTF-V"],
+      "required_subsets": ["LFW-C"],
+      "source_url": "https://github.com/kkkcx/OODFace",
+      "paper_url": "https://arxiv.org/abs/2412.02479",
+      "license_note": "這是本專案依 OODFace corruption 命名與嚴重度概念產生的 LFW-C 核心子集；使用前確認原始資料與衍生資料條款。",
+      "required_for_full_e2": true
+    }
+  ]
+}
