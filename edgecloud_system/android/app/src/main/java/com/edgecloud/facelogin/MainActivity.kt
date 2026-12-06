@@ -35,11 +35,15 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.LocalTextSelectionColors
+import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -54,6 +58,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -86,7 +91,8 @@ import java.util.Locale
 
 private val Neon = Color(0xFF00F58B)
 private val NeonSoft = Color(0xFF9CFFD0)
-private val HudBackground = Color(0xE60A100D)
+// Keep the live face preview visible through HUD cards.
+private val HudBackground = Color(0x990A100D)
 private val HudLine = Color(0xFF0A9B61)
 private val HudText = Color(0xFFE4FFF0)
 private val Red = Color(0xFFFF4F5E)
@@ -129,7 +135,7 @@ private fun FaceLoginScreen(viewModel: FaceLoginViewModel) {
         }
         TopLeftTelemetry(state)
         RightControls(state, viewModel, camera, context)
-        ResultPanel(state, Modifier.align(Alignment.BottomEnd).padding(18.dp).width(330.dp))
+        ResultPanel(state, Modifier.align(Alignment.BottomEnd).padding(12.dp).width(220.dp))
         AnimatedVisibility(
             visible = state.scenarioOpen,
             modifier = Modifier.align(Alignment.TopEnd),
@@ -191,7 +197,7 @@ private fun DrawScope.drawCorner(left: Float, top: Float, right: Float, bottom: 
 private fun TopLeftTelemetry(state: UiState) {
     var qualityExpanded by remember { mutableStateOf(true) }
     var nodesExpanded by remember { mutableStateOf(true) }
-    HudPanel(Modifier.padding(18.dp).width(250.dp)) {
+    HudPanel(Modifier.padding(12.dp).width(180.dp), contentPadding = 11.dp) {
         CollapsibleHeader("IMAGE CONFIDENCE", qualityExpanded) { qualityExpanded = !qualityExpanded }
         Text("${state.quality.confidence}", color = if (FaceLoginViewModel.confidencePasses(state.quality.confidence)) Neon else Red, fontSize = 32.sp, fontWeight = FontWeight.Bold)
         if (qualityExpanded) {
@@ -246,8 +252,8 @@ private fun BoxScope.RightControls(state: UiState, viewModel: FaceLoginViewModel
     var captureInFlight by remember { mutableStateOf(false) }
     val captureEnabled = FaceLoginViewModel.confidencePasses(state.quality.confidence) && !state.busy && !captureInFlight
     Column(
-        Modifier.align(Alignment.TopEnd).padding(18.dp).width(330.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        Modifier.align(Alignment.TopEnd).padding(12.dp).width(220.dp),
+        verticalArrangement = Arrangement.spacedBy(9.dp),
     ) {
         HudPanel(Modifier.fillMaxWidth()) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -412,7 +418,7 @@ private fun ActionButton(text: String, enabled: Boolean, onClick: () -> Unit) {
 
 @Composable
 private fun ResultPanel(state: UiState, modifier: Modifier) {
-    var detailsExpanded by remember { mutableStateOf(true) }
+    var detailsExpanded by remember { mutableStateOf(false) }
     val resultColor = when (state.resultSuccess) { true -> Green; false -> Red; null -> HudLine }
     HudPanel(modifier, resultColor) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -470,9 +476,9 @@ private fun ScenarioDrawer(state: UiState, viewModel: FaceLoginViewModel) {
         Modifier.fillMaxHeight().width(500.dp).background(Color(0xFF0A100D)).padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Row(Modifier.fillMaxWidth().height(22.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().height(48.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Spacer(Modifier.weight(1f))
-            Text("×", color = HudText, fontSize = 24.sp, modifier = Modifier.clickable { viewModel.toggleScenario() })
+            Text("×", color = HudText, fontSize = 28.sp, textAlign = TextAlign.Center, modifier = Modifier.size(48.dp).clickable { viewModel.toggleScenario() })
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             ScenarioDropdown(state.scenarioName, true, Modifier.weight(1f).height(52.dp)) { preset -> viewModel.applyScenarioPreset(preset) }
@@ -490,8 +496,8 @@ private fun ScenarioDrawer(state: UiState, viewModel: FaceLoginViewModel) {
             )
         }
         Column(
-            Modifier.fillMaxWidth().weight(1f),
-            verticalArrangement = Arrangement.SpaceEvenly,
+            Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             listOf("local", "edge", "cloud").forEach { node ->
                 ScenarioNodeEditor(node, state.scenarios[node]!!, viewModel, Modifier.fillMaxWidth())
@@ -722,22 +728,30 @@ private fun ModeMenu(auto: Boolean, onChange: (Boolean) -> Unit) {
 @Composable
 private fun NumericField(value: Float, enabled: Boolean, range: ClosedFloatingPointRange<Float>, onValueChange: (Float) -> Unit) {
     var draft by remember(value) { mutableStateOf("%.1f".format(Locale.US, value)) }
-    BasicTextField(
-        value = draft,
-        onValueChange = { candidate ->
-            if (candidate.matches(Regex("^\\d{0,3}(\\.\\d{0,1})?$"))) {
-                draft = candidate
-                candidate.toFloatOrNull()?.let { onValueChange(it.coerceIn(range.start, range.endInclusive)) }
-            }
-        },
-        enabled = enabled,
-        singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-        modifier = Modifier.width(44.dp).height(22.dp)
-            .border(1.dp, if (enabled) HudLine else Color(0xFF26312C), RoundedCornerShape(4.dp))
-            .padding(horizontal = 3.dp, vertical = 2.dp),
-        textStyle = androidx.compose.ui.text.TextStyle(fontSize = 10.sp, color = HudText),
-    )
+    CompositionLocalProvider(
+        LocalTextSelectionColors provides TextSelectionColors(
+            handleColor = Neon,
+            backgroundColor = Neon.copy(alpha = .35f),
+        ),
+    ) {
+        BasicTextField(
+            value = draft,
+            onValueChange = { candidate ->
+                if (candidate.matches(Regex("^\\d{0,3}(\\.\\d{0,1})?$"))) {
+                    draft = candidate
+                    candidate.toFloatOrNull()?.let { onValueChange(it.coerceIn(range.start, range.endInclusive)) }
+                }
+            },
+            enabled = enabled,
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            modifier = Modifier.width(44.dp).height(22.dp)
+                .border(1.dp, if (enabled) HudLine else Color(0xFF26312C), RoundedCornerShape(4.dp))
+                .padding(horizontal = 3.dp, vertical = 2.dp),
+            textStyle = androidx.compose.ui.text.TextStyle(fontSize = 10.sp, color = HudText),
+            cursorBrush = SolidColor(Neon),
+        )
+    }
 }
 
 @Composable
